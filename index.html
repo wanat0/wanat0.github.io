@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wanat0.dev — Python &amp; spreadsheet automation</title>
+  <meta name="description" content="Small Python tools for repetitive spreadsheet work. Explore an interactive CSV merge example and request a custom script.">
+  <style>
+    :root{--ink:#131d2b;--blue:#2449e8;--paper:#f8f8f3;--line:#cdd2d7;--mono:'Courier New',monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 Arial,sans-serif}
+    a{color:inherit;text-underline-offset:5px}
+    a:hover{color:var(--blue)}
+    :focus-visible{outline:3px solid #ec8c14;outline-offset:4px}
+    .wrap{width:min(1160px,90%);margin:auto}
+    header,nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:22px}
+    header{padding:24px 0;border-bottom:1px solid var(--line)}
+    .logo{font:bold 23px var(--mono);letter-spacing:-1.6px}
+    .logo span,em{color:var(--blue);font-style:normal}
+    nav{font-size:15px;font-weight:bold}
+    nav a{text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(54px,8vw,112px) 0}
+    .label{font:bold 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.3px}
+    .eyebrow{display:flex;align-items:center;gap:10px}
+    .eyebrow:before{content:'';width:25px;height:3px;background:var(--blue)}
+    h1,h2,h3,p{margin:0}
+    h1,h2{letter-spacing:-.065em;line-height:1.01}
+    h1{font-size:clamp(48px,5.7vw,80px);margin:24px 0}
+    h2{font-size:clamp(38px,4.4vw,60px);margin:15px 0 24px}
+    p{color:#495668;max-width:48ch}
+    .actions{justify-content:flex-start;flex-wrap:wrap;margin-top:30px;font-size:15px;font-weight:bold}
+    button,.cta{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;background:var(--blue);border:none;color:white;text-decoration:none;padding:15px 20px;font:bold 15px Arial,sans-serif;border-radius:8px;transition:background .2s}
+    button:hover,.cta:hover{background:#1533b9;color:white}
+    .demo{background:var(--blue);color:white;padding:clamp(18px,2.4vw,34px);border-radius:20px;background-image:radial-gradient(#ffffff35 1px,transparent 1px);background-size:16px 16px}
+    .inputs{margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .file,.sheet{color:var(--ink);background:white;border-radius:9px;overflow:hidden}
+    .file{padding:14px;min-width:0;font:bold 14px var(--mono)}
+    .file small{display:block;color:#546176;font:12px/1.6 var(--mono);margin-top:7px}
+    .flow{display:block;margin:auto;width:52%;height:44px}
+    .flow path{stroke:white;stroke-width:2;fill:none;stroke-dasharray:6 4;animation:move 1.5s linear infinite}
+    @keyframes move{to{stroke-dashoffset:-40}}
+    .sheet .row{padding:14px 18px;font:bold 14px var(--mono)}
+    table{width:100%;border-collapse:collapse;font:14px var(--mono);text-align:left}
+    th,td{padding:10px 0 10px 16px;border-top:1px solid #e4e6ee}
+    th{background:#eef1fc;color:#374060}
+    th:last-child,td:last-child{text-align:right;padding-right:16px}
+    .sheet button{background:var(--ink);width:100%;border-radius:0}
+    .sheet button:hover{background:#324159}
+    .demo .label{font-size:11px}
+    .note{font-size:13px;margin-top:13px}
+    #work, #contact{border-top:1px solid var(--line);padding:64px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+    article{border-top:2px solid var(--ink);padding-top:16px}
+    h3{margin:18px 0 8px;letter-spacing:-.04em;font-size:24px}
+    #contact{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    footer{border-top:1px solid var(--line);padding:24px 0;font:14px var(--mono)}
+    @media(max-width:900px){.hero,.grid{grid-template-columns:1fr;gap:34px}.hero{max-width:640px;margin:auto}.grid{gap:24px}.inputs{margin-top:18px}}
+    @media(max-width:520px){header,nav{gap:12px}nav{font-size:14px}.logo{font-size:20px}.file{font-size:12px;padding:10px}.file small{font-size:11px}table{font-size:12px}th,td{padding-left:9px}.demo .row{gap:8px}.actions{gap:14px}.demo{padding:14px}#work,#contact{padding:40px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow path{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">wanat0<span>.dev</span></div>
+      <nav aria-label="Main"><a href="#work">Services</a><a href="#contact">Contact</a><a href="https://github.com/wanat0">GitHub ↗</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="label eyebrow">Python · Data automation</div>
+          <h1>Less copying.<br><em>More time.</em></h1>
+          <p>I build small Python tools that turn recurring spreadsheet tasks into a single command. You get the source code, sample files and instructions in plain English.</p>
+          <div class="actions"><a class="cta" href="#contact">Discuss a task ↗</a><a href="https://github.com/wanat0/wanat0/blob/main/csv-merge/merge.py">See the Python code ↗</a></div>
+        </div>
+        <div class="demo" aria-label="Interactive CSV Merge example">
+          <div class="row label"><span>CSV Merge / Live example</span><span>01</span></div>
+          <div class="inputs">
+            <div class="file">monday.csv<small>order_id, product, units</small></div>
+            <div class="file">tuesday.csv<small>product, units, order_id</small></div>
+          </div>
+          <svg class="flow" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M1 0 V10 Q1 21 12 21 H90 Q100 21 100 32 V44 M199 0 V10 Q199 21 188 21 H110 Q100 21 100 32"/></svg>
+          <div class="sheet">
+            <div class="row">combined.csv <span id="status" aria-live="polite"></span></div>
+            <table aria-label="Combined sales report">
+              <thead><tr><th>order_id</th><th>product</th><th>units</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <button type="button" id="download">Download sample CSV ↓</button>
+          </div>
+          <div class="note">Fictional sales data. Columns are matched by name, not position.</div>
+        </div>
+      </section>
+      <section id="work">
+        <div class="label eyebrow">Services</div>
+        <h2>What can I automate?</h2>
+        <div class="grid">
+          <article><em class="label">01 / Combine</em><h3>Merge daily exports</h3><p>Bring reports with different column orders into one table and flag missing fields before the numbers get mixed up.</p></article>
+          <article><em class="label">02 / Clean</em><h3>Prepare data for import</h3><p>Standardize dates, trim extra spaces and identify duplicate rows using rules you approve.</p></article>
+          <article><em class="label">03 / Repeat</em><h3>Batch file tasks</h3><p>Rename a folder of monthly reports or organize files by date. Preview changes before applying them.</p></article>
+        </div>
+      </section>
+      <section id="contact">
+        <div><div class="label eyebrow">Written inquiries</div><h2>Show me the busywork.</h2><p>Send a few anonymized sample rows and the output you need. I’ll confirm the scope, price and delivery date in writing.</p></div>
+        <a class="cta" href="https://www.reddit.com/user/wanat0/">Find me on Reddit ↗</a>
+      </section>
+    </main>
+    <footer><span>wanat0.dev</span><a href="https://github.com/wanat0">GitHub ↗</a></footer>
+  </div>
+  <script>
+    const columns = ['order_id', 'product', 'units'];
+    const reports = [
+      [columns, ['1001','Notebook','4'], ['1002','Pens, blue','2']],
+      [['product','units','order_id'], ['Notebook','3','1003'], ['Folder','1','1004']]
+    ];
+    const merged = reports.flatMap(([header, ...records]) =>
+      records.map(record => columns.map(name => record[header.indexOf(name)]))
+    );
+    const body = document.querySelector('#rows');
+    for (const record of merged) {
+      const row = body.insertRow();
+      for (const value of record) row.insertCell().textContent = value;
+    }
+    document.querySelector('#status').textContent = `${merged.length} rows`;
+    document.querySelector('#download').addEventListener('click', () => {
+      const csv = [columns, ...merged].map(row => row.map(value =>
+        /[",\r\n]/.test(value) ? `"${value.replaceAll('"','""')}"` : value
+      ).join(',')).join('\r\n');
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob(['\uFEFF', csv, '\r\n'], {type:'text/csv;charset=utf-8'}));
+      link.download = 'combined.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    });
+  </script>
+</body>
+</html>
